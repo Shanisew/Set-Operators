@@ -1,0 +1,132 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock Orion tables standing in for the course's SAS Data library */
+5          libname orion ".";
+NOTE: Library ORION assigned path=..
+6          data orion.customer;
+7            input customer_id 1 customer_name $ 3-20;
+8            datalines;
+14         ;
+15         run;
+NOTE: DATA ORION.CUSTOMER
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set ORION.CUSTOMER has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16         data orion.order_fact;
+17           input customer_id employee_id order_date :date9.;
+18           format order_date date9.;
+19           datalines;
+26         ;
+27         run;
+NOTE: DATA ORION.ORDER_FACT
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set ORION.ORDER_FACT has 6 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+28         data orion.employee_organization;
+29           input employee_id;
+30           datalines;
+36         ;
+37         run;
+NOTE: DATA ORION.EMPLOYEE_ORGANIZATION
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set ORION.EMPLOYEE_ORGANIZATION has 5 observations and 1 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+38         data orion.employee_donations;
+39           input employee_id amount;
+40           datalines;
+44         ;
+45         run;
+NOTE: DATA ORION.EMPLOYEE_DONATIONS
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set ORION.EMPLOYEE_DONATIONS has 3 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+46         data orion.sales;
+47           input employee_id gender $ salary job_title $ 13-40;
+48           datalines;
+54         ;
+55         run;
+NOTE: DATA ORION.SALES
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set ORION.SALES has 5 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+56         data orion.employee_addresses;
+57           input employee_id 1-3 employee_name $ 5-20;
+58           datalines;
+64         ;
+65         run;
+NOTE: DATA ORION.EMPLOYEE_ADDRESSES
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set ORION.EMPLOYEE_ADDRESSES has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+66         data orion.qtr1_2007;
+67           input order_id customer_id total_retail_price;
+68           datalines;
+71         ;
+72         run;
+NOTE: DATA ORION.QTR1_2007
+
+NOTE: Processing inline DATALINES (2 lines)
+
+NOTE: The data set ORION.QTR1_2007 has 2 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+73         data orion.qtr2_2007;
+74           input order_id customer_id total_retail_price;
+75           datalines;
+78         ;
+79         run;
+NOTE: DATA ORION.QTR2_2007
+
+NOTE: Processing inline DATALINES (2 lines)
+
+NOTE: The data set ORION.QTR2_2007 has 2 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+80
+81         /*Question 7 */
+82
+83
+84         proc sql;
+85
+86         select *
+87
+88         from orion.Qtr1_2007
+89
+90         Outer union Corr
+91
+92         Select *
+93
+94         from orion.Qtr2_2007
+95
+96         ;quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
