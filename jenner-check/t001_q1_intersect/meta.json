@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_q1_intersect",
+  "source_file": "Assignment9.sas",
+  "source_blob_sha": "c26e9032cfaa7e662a6e1c3521d7bd88b9a914a7",
+  "source_commit": "c197083e0e394135f4d63ddf36ed607b977c26d2",
+  "notes": "Q1 INTERSECT of order and customer ids; the question's SQL is copied verbatim; the Orion tables are small mock tables created in autoexec.sas, since the original LIBNAME points at a private SAS Studio path."
+}

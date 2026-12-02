@@ -1,0 +1,16 @@
+                                                   The Jenner System             04:37 Wednesday, December 2, 2026     1
+
+order_id  customer_id  total_retail_price
+-----------------------------------------
+       1            1                 100
+       2            2                 250
+       3            3                  75
+       4            5                 310
+                                                   The Jenner System             04:37 Wednesday, December 2, 2026     2
+
+order_id  customer_id  total_retail_price  order_id  customer_id  total_retail_price
+------------------------------------------------------------------------------------
+       1            1                 100         .            .                   .
+       2            2                 250         .            .                   .
+       .            .                   .         3            3                  75
+       .            .                   .         4            5                 310
